@@ -1,261 +1,873 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>LureSoft</title>
-   <meta name="description"
-      content="Empresa da região central do Paraná, com foco no desenvolvimento de sites e sistemas para destacar e modernizar seu negócio.">
-   <link rel="icon" href="assets/img/logo tradicionalcolorida-png 128.png">
-   <link rel="stylesheet" href="assets/css/styles.css">
-   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-   <!--=============== REMIXICONS ===============-->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css" crossorigin="">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luresoft · Sites e Sistemas Sob Medida em Nova Tebas - PR</title>
+  <meta name="description" content="A Luresoft é uma empresa de tecnologia com sede em Nova Tebas, PR, especializada no desenvolvimento de sites personalizados, sistemas sob medida, automação de planilhas e infraestrutura." />
+  <meta name="theme-color" content="#00656e" />
+
+  <!--
+    Script inline no <head> para aplicar o tema salvo ou preferido do sistema
+    ANTES da renderização do CSS, evitando flash de tema incorreto (FOUC).
+  -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('luresoft-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Fonte Inter opcional com fallback elegante para system-ui / Apple SF -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-   <section id="init"></section>
-   <!--==================== HEADER ====================-->
-   <header class="header" id="header">
-      <nav class="nav container">
-         <a href="#init" class="nav__logo">
-            <img src="assets/img/logo tradicional branca-png 128.png" alt="hal 9000"><i>LureSoft</i>
-         </a>
-         <div class="nav__menu" id="nav-menu">
-            <ul class="nav__list">
-               <li class="nav__item">
-                  <a href="#inicio" class="nav__link">Início</a>
-               </li>
-               <li class="nav__item">
-                  <a href="#sobre" class="nav__link">Sobre</a>
-               </li>
-               <li class="nav__item">
-                  <a href="#servicos" class="nav__link">Serviços</a>
-               </li>
-               <li class="nav__item">
-                  <a href="#contato" class="nav__link">Contatos</a>
-               </li>
-            </ul>
-            <a href="#" class="nav__button">Login</a>
+  <!-- ======================================================================
+       CABEÇALHO FIXO (NAVBAR)
+       ====================================================================== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Luresoft - Início">
+        <!--
+          SUBSTITUIÇÃO DE LOGO REAL (opcional):
+          Para usar os arquivos da pasta assets/img/, substitua o <svg> abaixo por:
+          <img src="assets/img/logo-luresoft-preta.png" alt="Luresoft" class="logo-light" height="32" />
+          <img src="assets/img/logo-luresoft-branca.png" alt="Luresoft" class="logo-dark" height="32" />
+          E controle a exibição com [data-theme="dark"] .logo-light { display: none; }
+        -->
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#00656e" />
+          <path d="M11 10.5H15.2V21.3H25V25.5H11V10.5Z" fill="#ffffff" />
+          <circle cx="23.2" cy="12.8" r="2.6" fill="#4fd1c5" />
+        </svg>
+        <span>Luresoft</span>
+      </a>
 
-            <!--Botão Fechar-->
-            <div class="nav__close" id="nav-close">
-               <i class="ri-close-line"></i>
-            </div>
-         </div>
-         <!--botão de alternar-->
-         <div class="nav__toggle" id="nav-toggle">
-            <i class="ri-apps-line"></i>
-         </div>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#portfolio" class="nav-link">Portfólio</a>
+        <a href="#duvidas" class="nav-link">Dúvidas</a>
+        <a href="#contato" class="nav-link">Contato</a>
       </nav>
-   </header>
 
-   <!--==================== MAIN ====================-->
-   <main class="main">
-      <!--==================== HOME ====================-->
-      <section class="home" id="inicio">
-         <div class="home__container container">
-            <div class="home__content">
-               <h3 class="home__subtitle"></h3>
-               <h1 class="home__title">
-                  <span>
-                     Inove, destaque e modernize
-                  </span>
-               </h1>
-               <p class="home__description">
-                  Sua empresa com visibilidade na internet,
-                  se destaque na região e no mundo,
-                  tenha um site personalizado com a LureSoft.
-               </p>
-               <a href="https://wa.me/5543998307123" target="_blank" class="home__button">
-                  Conheça
-               </a>
-            </div>
-            <div class="home__images">
-               <img src="assets/img/ideia.png" alt="ideia" class="home__ideia">
-               <img src="assets/img/linguagem.png" alt="linguagem" class="home__linguagem">
-               <img src="assets/img/programador.png" alt="programador" class="home__programador">
-               <div class="home__cat">
-                  <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
-                     type="module"></script>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm login-desktop" data-open-login>
+          Login
+        </button>
 
-                  <dotlottie-player src="https://lottie.host/89646976-7b1c-4823-8bd3-7b5f326ad20c/OdwgyqxEoY.json"
-                     background="transparent" speed="1" style="width: 300px; height: 300px;" loop
-                     autoplay></dotlottie-player>
-               </div>
-            </div>
-         </div>
-      </section>
-   </main>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar entre modo claro e escuro" title="Alternar tema">
+          <!-- Lua (exibida no modo claro) -->
+          <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sol (exibido no modo escuro) -->
+          <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
 
-   <!--Sobre-->
-   <section class="sobre" id="sobre">
-      <div class="container Flex2" data-aos="fade-right"
-      data-aos-offset="400"
-      data-aos-easing="ease-in-sine">
-         <div id="destaqueSobre">
-            <img src="assets/img/notebook.jpg" alt="dev">
-         </div>
-         <div id="textoSobre">
-            <h2>A inovação e a qualidade que você precisa</h2>
-            <p>A LureSoft é uma empresa do setor de tecnologia, com sede em Nova Tebas, região central do Paraná, com
-               foco no desenvolvimento de sites personalizados e sistemas de gerenciamento.</p>
-            <div class="TopicosSobre Flex2">
-               <img src="assets/img/design-responsivo.png" alt="site">
-               <p> Desenvolvimento de sites</p>
-            </div>
-            <div class="TopicosSobre Flex2">
-               <img src="assets/img/sistema-operacional.png" alt="sistema">
-               <p>Desenvolvimento de Softwares</p>
-            </div>
-         </div>
+        <button type="button" class="icon-btn hamburger-btn" id="openMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
       </div>
-   </section>
-   <!--pergunta-->
-   <section id="pergunta">
-      <div class="pergunta Flex3" data-aos="fade-right"
-      data-aos-offset="400"
-      data-aos-easing="ease-in-sine">
-         <div id="destaquePergunta">
-            <div class="man">
-               <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
-                  type="module"></script>
+    </div>
+  </header>
 
-               <dotlottie-player src="https://lottie.host/beae2019-6247-4439-b944-b280ef994522/IwyBH9xWgZ.json"
-                  background="transparent" speed="1" style="width: 300px; height: 300px;" loop
-                  autoplay></dotlottie-player>
+  <!-- Gaveta Mobile -->
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand" style="min-height:auto;">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#00656e" />
+          <path d="M11 10.5H15.2V21.3H25V25.5H11V10.5Z" fill="#ffffff" />
+          <circle cx="23.2" cy="12.8" r="2.6" fill="#4fd1c5" />
+        </svg>
+        <span>Luresoft</span>
+      </span>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Fechar menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav">
+      <a href="#sobre" class="nav-link" data-close-drawer>Sobre</a>
+      <a href="#servicos" class="nav-link" data-close-drawer>Serviços</a>
+      <a href="#portfolio" class="nav-link" data-close-drawer>Portfólio</a>
+      <a href="#duvidas" class="nav-link" data-close-drawer>Dúvidas</a>
+      <a href="#contato" class="nav-link" data-close-drawer>Contato</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn btn-secondary" data-open-login data-close-drawer>
+        Área do Cliente (Login)
+      </button>
+      <a href="#contato" class="btn btn-primary" data-close-drawer>
+        Agendar Demonstração
+      </a>
+    </div>
+  </aside>
+
+  <main id="inicio">
+    <!-- ======================================================================
+         HERO
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="reveal in-view">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Nova Tebas · Paraná
+          </span>
+          <h1>Inove, destaque e modernize.</h1>
+          <p class="lead">
+            Desenvolvimento de sites e sistemas sob medida para dar visibilidade, eficiência e tecnologia ao seu negócio.
+          </p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">
+              Agendar Demonstração
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#servicos" class="btn btn-secondary">
+              Conheça todos os serviços
+            </a>
+          </div>
+          <p class="hero-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Atendimento direto com a equipe técnica para entender a real necessidade da sua empresa.
+          </p>
+        </div>
+
+        <!-- Mockup interativo alternável entre Desktop e Celular -->
+        <div class="mockup-stage reveal in-view">
+
+          <div class="browser-window" id="heroMockup">
+            <div class="browser-chrome">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot teal"></span>
+              <div class="browser-url">app.luresoft.com.br</div>
             </div>
-         </div>
-         <div id="textoPergunta">
-            <h2>Por que precisa de um site?</h2>
-            <p>Ter um site na internet trás mais visibilidade ao seu negócio, quando uma
-               pessoa pesquisa sobre serviço, produto ou até informações sobre a sua empresa, o Google recomenda
-               informações disponiveis baseadas no interesse e localização da pessoa. </p>
-            <div class="TopicosPergunta Flex2">
-               <img src="assets/img/destaque.png" alt="site">
-               <p> Destaque na região e no mundo.</p>
+            <div class="browser-body">
+              <div class="mock-topbar">
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);">Painel Institucional</div>
+                  <div style="font-size:0.95rem;font-weight:700;">Visão do Projeto</div>
+                </div>
+                <span class="mock-badge">● Online</span>
+              </div>
+
+              <div class="mock-cards">
+                <div class="mock-card">
+                  <div class="mock-card-title">Performance Web</div>
+                  <div class="mock-bar"><span style="width:94%;"></span></div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">Carregamento otimizado</div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-card-title">Responsividade</div>
+                  <div class="mock-bar"><span style="width:100%;"></span></div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">Celular, tablet e desktop</div>
+                </div>
+              </div>
+
+              <div class="mock-list">
+                <div class="mock-row">
+                  <span>Site Institucional</span>
+                  <span class="mock-status">Ativo</span>
+                </div>
+                <div class="mock-row">
+                  <span>Sistema de Gestão Sob Medida</span>
+                  <span class="mock-status">Em operação</span>
+                </div>
+                <div class="mock-row">
+                  <span>Automação de Rotinas</span>
+                  <span class="mock-status">Sincronizado</span>
+                </div>
+              </div>
             </div>
-            <div class="TopicosPergunta Flex2">
-               <img src="assets/img/servico-de-entrega.png" alt="sistema">
-               <p>Informações sobre os produtos e serviços.</p>
-            </div>
-            <div class="TopicosPergunta Flex2">
-               <img src="assets/img/contate-me.png" alt="sistema">
-               <p>Contatos e localização precisa.</p>
-            </div>
-         </div>
+          </div>
+        </div>
       </div>
-   </section>
+    </section>
 
-   <!--pergunta2-->
-   <section id="pergunta2">
-      <div class="pergunta2 Flex2" data-aos="fade-right"
-      data-aos-offset="400"
-      data-aos-easing="ease-in-sine">
-         <div id="destaquePergunta2">
-            <div class="sistema">
-               <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
-                  type="module"></script>
+    <!-- ======================================================================
+         FAIXA DE DIFERENCIAIS (SEM MÉTRICAS INVENTADAS)
+         ====================================================================== -->
+    <section class="pillars-bar" aria-label="Nossos diferenciais">
+      <div class="container pillars-grid">
+        <div class="pillar-item reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">100% Responsivo</div>
+            <div class="pillar-desc">Fluido em qualquer tela</div>
+          </div>
+        </div>
 
-               <dotlottie-player src="https://lottie.host/7f1fc432-d1cc-4278-b6c9-ad4f2e8bd13a/PRmMQ6K1Ni.json"
-                  background="transparent" speed="1" style="width: 300px; height: 300px;" loop
-                  autoplay></dotlottie-player>
-            </div>
-         </div>
-         <div id="textoPergunta2">
-            <h2>Por que precisa de um sistema?</h2>
-            <p>Ter um sistema auxilia em todas as atividades de sua empresa ou negócio, tenha controle sobre as
-               finanças, estoque, pedidos, vendas, relatórios e notas personalizados de acordo com sua marca e
-               identidade visual.</p>
-            <div class="TopicosPergunta2 Flex2">
-               <img src="assets/img/companhia.png" alt="site">
-               <p> Gestão da empresa.</p>
-            </div>
-            <div class="TopicosPergunta2 Flex2">
-               <img src="assets/img/gestao.png" alt="sistema">
-               <p>Controle das movimentações.</p>
-            </div>
-            <div class="TopicosPergunta2 Flex2">
-               <img src="assets/img/gerenciamento-de-projetos.png" alt="sistema">
-               <p>Informações em tempo real.</p>
-            </div>
-         </div>
+        <div class="pillar-item reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">Design Sob Medida</div>
+            <div class="pillar-desc">Identidade própria da marca</div>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">Atendimento Direto</div>
+            <div class="pillar-desc">Comunicação clara e ágil</div>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div>
+            <div class="pillar-title">Suporte Contínuo</div>
+            <div class="pillar-desc">Apoio após a entrega</div>
+          </div>
+        </div>
       </div>
-   </section>
+    </section>
 
-   <!--Serviços-->
-   <section id="servicos">
+    <!-- ======================================================================
+         SERVIÇOS (#servicos)
+         ====================================================================== -->
+    <section class="section" id="servicos">
       <div class="container">
-          <h2>Serviços</h2>
-          <div class="Cards Flex4" data-aos="fade-up"
-          data-aos-duration="3000">
-              <div class="Card">
-              <img src="assets/img/dev site.jpg" alt="Site">
-              <h3>Sites</h3>
-              <p>Desenvolvimento de sites personalizados, destacando sua marca e empresa na região e no mundo.</p>
-              <a href="https://wa.me/5543998307123" target="_blank" class="Botao">Demonstração</a>
+        <div class="section-header center reveal">
+          <span class="eyebrow">Soluções</span>
+          <h2>Tecnologia pensada para o seu negócio</h2>
+          <p class="lead">
+            Estruturamos projetos digitais e infraestrutura com foco em clareza, desempenho e facilidade de uso no dia a dia.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: Sites Personalizados -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <h3>Sites Personalizados</h3>
+            <p>
+              Sites institucionais e landing pages rápidas, adaptadas para celular, tablet e desktop.
+            </p>
+            <button type="button" class="service-link" data-service="sites">
+              Saiba mais
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 2: Sistemas Sob Medida -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="9" y1="21" x2="9" y2="9" />
+              </svg>
+            </div>
+            <h3>Sistemas Sob Medida</h3>
+            <p>
+              Aplicações web de gestão para centralizar processos, cadastros e dados do negócio.
+            </p>
+            <button type="button" class="service-link" data-service="sistemas">
+              Saiba mais
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 3: Planilhas & Automação -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="16" y2="17" />
+              </svg>
+            </div>
+            <h3>Planilhas &amp; Automação</h3>
+            <p>
+              Estruturação e automação de rotinas em Excel para agilizar relatórios e controles.
+            </p>
+            <button type="button" class="service-link" data-service="planilhas">
+              Saiba mais
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 4: Servidores & Infraestrutura -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
+            </div>
+            <h3>Servidores &amp; Infraestrutura</h3>
+            <p>
+              Montagem e manutenção de servidores, realizando a instalação e configuração de sistemas e componentes.
+            </p>
+            <button type="button" class="service-link" data-service="servidores">
+              Saiba mais
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SOBRE (#sobre) + PROCESSO DE TRABALHO
+         ====================================================================== -->
+    <section class="section section-alt" id="sobre">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Institucional</span>
+          <h2>Sobre a Luresoft</h2>
+          <p class="lead">
+            A Luresoft é uma empresa do setor de tecnologia, com sede em Nova Tebas, região central do Paraná, focada no desenvolvimento de sites e sistemas para destacar e modernizar seu negócio.
+          </p>
+        </div>
+
+        <div class="process-panel reveal">
+          <h3>Como trabalhamos</h3>
+          <p style="font-size:0.9375rem;color:var(--text-secondary);margin-top:0.4rem;">
+            Um fluxo organizado em 4 etapas para transformar sua ideia em um projeto pronto para uso.
+          </p>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="step-number">1</span>
+              <div>
+                <h4>Diagnóstico</h4>
+                <p>Conversa para entender os objetivos, público e rotinas que precisam ser otimizadas.</p>
               </div>
-              <div class="Card">
-              <img src="assets/img/dev sistema.jpg" alt="sistema">
-              <h3>Sistemas</h3>
-              <p>Sistema de gerenciamento para seu empreendimento, acesso em tempo real de como está a saúde da sua empresa.</p>
-              <a href="https://wa.me/5543998307123" target="_blank" class="Botao">Demonstração</a>
+            </li>
+            <li class="process-step">
+              <span class="step-number">2</span>
+              <div>
+                <h4>Protótipo</h4>
+                <p>Organização da estrutura, layout e fluxo de telas antes de iniciar a programação.</p>
               </div>
-              <div class="Card">
-              <img src="assets/img/dev servidor.jpg" alt="servidor">
-              <h3>Servidores</h3>
-              <p>Montagem e manutenção de servidores, realizando a instalação e configuração de sistemas e componentes.</p>
-              <a href="https://wa.me/5543998307123" target="_blank" class="Botao">Demonstração</a>
+            </li>
+            <li class="process-step">
+              <span class="step-number">3</span>
+              <div>
+                <h4>Desenvolvimento</h4>
+                <p>Construção responsiva, testes em múltiplos dispositivos e ajustes de performance.</p>
               </div>
-          <div id="todos">
-              <a href="https://wa.me/5543998307123" target="_blank">Conheça todos os serviços</a>
+            </li>
+            <li class="process-step">
+              <span class="step-number">4</span>
+              <div>
+                <h4>Entrega e Suporte</h4>
+                <p>Publicação, orientação de uso e acompanhamento técnico para manter tudo funcionando.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="missao">
+      <div class="container">
+        <div class="section-header center">
+          <h2>Missão, visão e valores</h2>
+        </div>
+        <div class="mvv-grid">
+          <div class="value-card">
+            <h3>Missão</h3>
+            <p>Aproximar empresas da tecnologia, com sites e sistemas claros, úteis e alinhados à rotina de cada negócio.</p>
           </div>
-      </div>
-      </div>
-  </section>
-   <!--Rodapé-->
-   <address>
-      <div class="contatos Flex6" data-aos="fade-right"
-      data-aos-offset="400"
-      data-aos-easing="ease-in-sine">
-         <h2>Contatos</h2>
-          <div id="contato">
-                  <a href="https://api.whatsapp.com/send?phone=5543998307123" target="_blank">
-                      <img src="assets/img/whatsapp.png" alt="whatsapp" title="Abrir no Whatsapp">
-                      <p>(43) 99830-7123</p>
-                  </a>
+          <div class="value-card">
+            <h3>Visão</h3>
+            <p>Ser referência em soluções digitais na região central do Paraná, levando nossos clientes a se destacarem na região e no mundo.</p>
           </div>
-          <div id="endereco">
-                  <a href="mailto:luresoftbr@gmail.com?subject=Contato">
-                      <img src="assets/img/email.png" alt="email" title="Enviar e-mail">
-                      <p>luresoftbr@gmail.com</p>
-                      <p id="dados"> </p>
-                  </a>
+          <div class="value-card">
+            <h3>Valores</h3>
+            <p>Transparência, proximidade com o cliente, qualidade no código e compromisso com o suporte após a entrega.</p>
           </div>
+        </div>
       </div>
-  </address>
-  <footer>
-   <div class="Container Flex5">
-      <div id="copyright">
-         <p>&#169; Luresoft - 2023</p>
+    </section>
+
+    <!-- ======================================================================
+         PORTFÓLIO (#portfolio)
+         ====================================================================== -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Portfólio</span>
+          <h2>Projetos em destaque</h2>
+          <p class="lead">
+            Conheça um exemplo real de presença digital desenvolvida pela Luresoft.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Caso real: Hotel Kainós -->
+          <article class="portfolio-card reveal">
+            <!--
+              DICA PARA IMAGEM REAL:
+              Se desejar exibir um print real de tela do Hotel Kainós,
+              substitua o bloco .hotel-mockup por <img src="assets/img/hotel-kainos.webp" alt="Site Hotel Kainós" />
+            -->
+            <div class="hotel-mockup" aria-hidden="true">
+              <div class="hotel-browser">
+                <div class="hotel-browser-bar">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot teal"></span>
+                  <span style="margin-left:0.5rem;">kainoshotel.com.br</span>
+                </div>
+                <div class="hotel-hero-preview">
+                  <small>Site Institucional</small>
+                  <h4>Hotel Kainós</h4>
+                  <p>Apresentação clara de acomodações, estrutura e canais diretos de contato em layout responsivo.</p>
+                </div>
+                <div class="hotel-preview-strip">
+                  <span>Acomodações</span>
+                  <span>Localização</span>
+                  <span>Contato Rápido</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="portfolio-body">
+              <span class="eyebrow" style="width:fit-content;margin-bottom:0;">Site Institucional</span>
+              <h3>Hotel Kainós</h3>
+              <p style="color:var(--text-secondary);font-size:0.95rem;">
+                Desenvolvimento de site institucional moderno, responsivo e focado em facilitar a consulta de informações e o contato direto dos hóspedes.
+              </p>
+              <div style="margin-top:auto;padding-top:0.5rem;">
+                <a href="https://kainoshotel.com.br" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Visitar kainoshotel.com.br
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Convite institucional -->
+          <div class="portfolio-cta-card reveal">
+            <span class="eyebrow" style="margin-bottom:0;">Próximo projeto</span>
+            <h3>Seu projeto aqui</h3>
+            <p style="color:var(--text-secondary);font-size:0.95rem;">
+              Precisa de um site institucional, landing page ou sistema web sob medida? Vamos conversar e montar uma proposta alinhada ao que sua empresa precisa.
+            </p>
+            <a href="#contato" class="btn btn-secondary">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
       </div>
-      <div id="social">
-         <a href="https://www.instagram.com/luresoftbr" target="_blank"><img src="assets/img/instagram.png" alt="Instagram"></a>
-         <a href="https://facebook.com/luresoftbr" target="_blank"><img src="assets/img/facebook.png" alt="facebook"></a>
+    </section>
+
+    <!-- ======================================================================
+         DÚVIDAS FREQUENTES (#duvidas)
+         ====================================================================== -->
+    <section class="section section-alt" id="duvidas">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Dúvidas Frequentes</h2>
+          <p class="lead">
+            Respostas diretas para as perguntas mais comuns antes de iniciar um projeto.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>Qual é o prazo médio para desenvolver um site ou sistema?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              O prazo varia conforme o escopo e a quantidade de funcionalidades. Landing pages e sites institucionais costumam ser entregues mais rapidamente, enquanto sistemas sob medida seguem etapas de prototipação, desenvolvimento e validação alinhadas previamente com você.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>O site funciona bem em celulares, tablets e computadores?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Sim. Todos os projetos da Luresoft são desenvolvidos com layout responsivo, adaptando tipografia, menus, imagens e botões para oferecer uma navegação confortável em smartphones, tablets, notebooks e monitores grandes.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Vocês orientam sobre hospedagem e registro de domínio?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Sim. Auxiliamos na escolha e configuração do domínio (como .com.br), certificado de segurança SSL e publicação do projeto em servidor adequado à sua demanda.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Os projetos podem ter modo escuro e foco em acessibilidade?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Sim. Podemos implementar alternância entre modo claro e escuro, contraste adequado de cores, navegação por teclado e textos bem estruturados para melhorar a experiência de todos os visitantes.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Como funciona o suporte técnico após a entrega?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Oferecemos atendimento direto via WhatsApp e e-mail para esclarecer dúvidas, realizar manutenções e evoluir o site ou sistema conforme novas necessidades do seu negócio surgirem.
+            </div>
+          </details>
+        </div>
       </div>
-   </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTATO (#contato)
+         ====================================================================== -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Contato</span>
+          <h2>Vamos conversar sobre o seu projeto</h2>
+          <p class="lead">
+            Envie uma mensagem pelo formulário ou fale diretamente pelos nossos canais oficiais.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <a href="https://wa.me/5543998307123" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <div class="contact-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </div>
+              <div>
+                <small>WhatsApp</small>
+                <strong>(43) 99830-7123</strong>
+              </div>
+            </a>
+
+            <a href="mailto:luresoftbr@gmail.com" class="contact-card">
+              <div class="contact-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <small>E-mail</small>
+                <strong>luresoftbr@gmail.com</strong>
+              </div>
+            </a>
+
+            <div class="contact-card">
+              <div class="contact-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <small>Endereço</small>
+                <strong>Nova Tebas - PR</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <form id="contactForm" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="nome">Nome *</label>
+                  <input type="text" id="nome" name="nome" placeholder="Seu nome" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="contatoInfo">E-mail ou WhatsApp *</label>
+                  <input type="text" id="contatoInfo" name="contatoInfo" placeholder="(43) 99999-9999 ou seu@email.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="servico">Serviço de interesse</label>
+                <select id="servico" name="servico">
+                  <option value="Sites Personalizados">Sites Personalizados</option>
+                  <option value="Sistemas Sob Medida">Sistemas Sob Medida</option>
+                  <option value="Planilhas & Automação">Planilhas &amp; Automação</option>
+                  <option value="Servidores & Infraestrutura">Servidores &amp; Infraestrutura</option>
+                  <option value="Outro / Dúvida Geral">Outro / Dúvida Geral</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mensagem">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente sobre o que você precisa..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Enviar mensagem via WhatsApp
+              </button>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       RODAPÉ
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand" style="margin-bottom:0.75rem;">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#00656e" />
+              <path d="M11 10.5H15.2V21.3H25V25.5H11V10.5Z" fill="#ffffff" />
+              <circle cx="23.2" cy="12.8" r="2.6" fill="#4fd1c5" />
+            </svg>
+            <span>Luresoft</span>
+          </a>
+          <p style="font-size:0.9rem;color:var(--text-secondary);max-width:280px;">
+            Tecnologia, sites personalizados e sistemas sob medida em Nova Tebas, Paraná.
+          </p>
+          <div class="lgpd-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Compromisso com a LGPD
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Navegação</div>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#duvidas">Dúvidas Frequentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Contato</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/5543998307123" target="_blank" rel="noopener noreferrer">(43) 99830-7123</a></li>
+            <li><a href="mailto:luresoftbr@gmail.com">luresoftbr@gmail.com</a></li>
+            <li style="font-size:0.9rem;color:var(--text-secondary);">Nova Tebas - PR</li>
+          </ul>
+
+          <!-- Redes sociais: substitua href="#" pelos links oficiais -->
+          <div class="social-row">
+            <a href="#" class="icon-btn" aria-label="Facebook da Luresoft" title="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="icon-btn" aria-label="Instagram da Luresoft" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Luresoft - 2026</span>
+        <span>Privacidade respeitada conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</span>
+      </div>
+    </div>
   </footer>
-   <a href="https://api.whatsapp.com/send?phone=5543998307123"  id="whatsapp" target="_blank"><img src="assets/img/whatsapp slin.png" alt="whatsapp"></a>
-  <a href="#init" id="topo"><img src="assets/img/topo.png" alt="topo do site"></a>
 
-   <!--=============== GSAP ===============-->
-   <script src="assets/js/gsap.min.js"></script>
+  <!-- ======================================================================
+       BOTÕES FLUTUANTES (VOLTAR AO TOPO & WHATSAPP)
+       ====================================================================== -->
+  <div class="floating-actions">
+    <button type="button" class="fab fab-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
 
-   <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js"></script>
-   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-   <script> AOS.init();</script>
+    <a href="https://wa.me/5543998307123?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Luresoft%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" class="fab fab-whatsapp" aria-label="Falar com a Luresoft no WhatsApp" title="Falar no WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE DETALHES DO SERVIÇO
+       ====================================================================== -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.5rem;">Detalhes do Serviço</span>
+          <h3 id="serviceModalTitle">Serviço</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="serviceModal" aria-label="Fechar janela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p id="serviceModalDesc" style="color:var(--text-secondary);font-size:0.95rem;"></p>
+      <ul class="modal-list" id="serviceModalList"></ul>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" data-close-modal="serviceModal">Fechar</button>
+        <a href="#contato" class="btn btn-primary" id="serviceModalCta" data-close-modal="serviceModal">Solicitar orçamento</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE LOGIN (ÁREA DO CLIENTE)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.5rem;">Portal Luresoft</span>
+          <h3 id="loginModalTitle">Área do Cliente</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="loginModal" aria-label="Fechar janela de login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:1.25rem;">
+        Você está acessando o portal reservado aos clientes com sistemas ativos da Luresoft.
+      </p>
+      <!--
+        CONFIGURAÇÃO DE REDIRECIONAMENTO:
+        Altere o atributo href abaixo para o endereço real do seu sistema de login.
+      -->
+      <div style="padding:1rem;border-radius:var(--radius-sm);background-color:var(--brand-soft);border:1px solid var(--brand-soft-strong);font-size:0.875rem;color:var(--text-primary);margin-bottom:1.25rem;">
+        Aviso: o link de redirecionamento é configurável no código-fonte. Caso precise de acesso agora, fale com nosso suporte.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" data-close-modal="loginModal">Cancelar</button>
+        <a href="https://wa.me/5543998307123?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20acessar%20a%20%C3%81rea%20do%20Cliente%20da%20Luresoft." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Falar com Suporte
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       JAVASCRIPT PURO (SEM DEPENDÊNCIAS EXTERNAS)
+       ====================================================================== -->
+  <script src="script.js"></script>
 </body>
-
 </html>
